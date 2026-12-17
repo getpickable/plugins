@@ -1,0 +1,30 @@
+{
+  "name": "pickable",
+  "displayName": "Pickable",
+  "version": "0.1.1",
+  "description": "Check whether AI agents can discover, read and use your website or MCP server, then fix it from the evidence and check again.",
+  "author": {
+    "name": "Pickable",
+    "url": "https://pickable.yunusardaguney.com"
+  },
+  "homepage": "https://pickable.yunusardaguney.com/docs/agent-scan",
+  "license": "Apache-2.0",
+  "keywords": ["agent-readiness", "llms.txt", "mcp", "robots.txt", "structured-data", "seo"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://pickable.yunusardaguney.com/docs/agent-scan",
+  "supportUrl": "https://pickable.yunusardaguney.com/about",
+  "privacyPolicyUrl": "https://pickable.yunusardaguney.com/privacy",
+  "termsOfServiceUrl": "https://pickable.yunusardaguney.com/terms",
+  "network": {
+    "hosts": ["pickable.yunusardaguney.com"]
+  },
+  "userConfig": {
+    "workspace_agent_key": {
+      "type": "string",
+      "title": "Pickable workspace agent key (optional)",
+      "description": "Lets the hosted Pickable server read your workspace's tracked sites and fix packs. Create it in your Pickable workspace under Settings, Workspace agent keys (it starts with pk_). Leave empty to use only the local checks.",
+      "required": false,
+      "sensitive": true
+    }
+  }
+}

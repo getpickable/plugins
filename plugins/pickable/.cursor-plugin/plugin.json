@@ -1,0 +1,17 @@
+{
+  "name": "pickable",
+  "displayName": "Pickable",
+  "version": "0.1.1",
+  "description": "Check whether AI agents can discover, read and use your website or MCP server, then fix it from the evidence and check again.",
+  "author": {
+    "name": "Pickable",
+    "url": "https://pickable.yunusardaguney.com"
+  },
+  "homepage": "https://pickable.yunusardaguney.com/docs/agent-scan",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "keywords": ["agent-readiness", "llms.txt", "mcp", "robots.txt", "structured-data"],
+  "category": "developer-tools",
+  "tags": ["agent-readiness", "mcp", "llms.txt"],
+  "mcpServers": "./mcp.json"
+}

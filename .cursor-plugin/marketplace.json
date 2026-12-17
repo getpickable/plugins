@@ -1,0 +1,16 @@
+{
+  "name": "pickable",
+  "owner": {
+    "name": "Pickable"
+  },
+  "metadata": {
+    "description": "Pickable plugins: check and fix how AI agents discover, read and use your website or MCP server."
+  },
+  "plugins": [
+    {
+      "name": "pickable",
+      "source": "plugins/pickable",
+      "description": "Check whether AI agents can discover, read and use your website or MCP server, then fix it from the evidence and check again."
+    }
+  ]
+}

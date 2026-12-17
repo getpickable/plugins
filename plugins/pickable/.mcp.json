@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "pickable": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["pickable==0.1.1", "mcp"]
+    },
+    "pickable-cloud": {
+      "type": "http",
+      "url": "https://pickable.yunusardaguney.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.workspace_agent_key}"
+      }
+    }
+  }
+}
