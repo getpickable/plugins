@@ -3,7 +3,7 @@
     "pickable": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["pickable==0.1.1", "mcp"]
+      "args": ["pickable==0.1.2", "mcp"]
     },
     "pickable-cloud": {
       "type": "http",

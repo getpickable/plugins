@@ -3,7 +3,7 @@
   "name": "io.github.getpickable/pickable",
   "title": "Pickable",
   "description": "Check whether AI agents can discover, read and use a website or MCP server.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://pickable.yunusardaguney.com/docs/agent-scan",
   "icons": [
     {
@@ -19,7 +19,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "pickable",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
