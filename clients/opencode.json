@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "pickable-local": {
+      "type": "local",
+      "command": ["uvx", "pickable", "mcp"],
+      "enabled": true
+    },
+    "pickable": {
+      "type": "remote",
+      "url": "https://pickable.yunusardaguney.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PICKABLE_AGENT_KEY}"
+      },
+      "enabled": true
+    }
+  }
+}

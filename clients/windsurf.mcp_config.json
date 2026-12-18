@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pickable-local": {
+      "command": "uvx",
+      "args": ["pickable", "mcp"]
+    },
+    "pickable": {
+      "serverUrl": "https://pickable.yunusardaguney.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PICKABLE_AGENT_KEY}"
+      }
+    }
+  }
+}
