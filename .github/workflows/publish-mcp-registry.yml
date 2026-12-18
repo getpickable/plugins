@@ -5,7 +5,7 @@ name: Publish to MCP Registry
 # namespace because this repository is owned by the getpickable organization. This replaces the interactive
 # `mcp-publisher login github`, which cannot publish to an organization namespace, and the read:org PAT workaround.
 #
-# - Pull request touching registry/server.json: validate only (no login, no publish).
+# - Pull request touching registry/server.json: validate and test the OIDC login; never publishes.
 # - Push to main touching registry/server.json: publish, after the PyPI version exists, unless that
 #   server version is already in the registry. Merging the version bump is the approval.
 # - Manual run: validate, or publish when "publish" is ticked.
@@ -111,8 +111,10 @@ jobs:
             echo "$pkg $ver is on PyPI"
           done
 
+      # Login also runs on validate-only runs (not on fork PRs, which get no OIDC token): it only fetches a
+      # short-lived registry token, and proves the OIDC setup works before a release needs it.
       - name: Log in to the MCP Registry (GitHub OIDC)
-        if: steps.decide.outputs.publish == 'true'
+        if: steps.decide.outputs.publish == 'true' || github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'workflow_dispatch'
         run: ./mcp-publisher login github-oidc
 
       - name: Publish
