@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "pickable-local": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["pickable", "mcp"]
+    },
+    "pickable": {
+      "type": "http",
+      "url": "https://pickable.yunusardaguney.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PICKABLE_AGENT_KEY}"
+      }
+    }
+  }
+}

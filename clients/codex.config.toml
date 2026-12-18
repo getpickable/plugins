@@ -1,0 +1,7 @@
+[mcp_servers.pickable-local]
+command = "uvx"
+args = ["pickable", "mcp"]
+
+[mcp_servers.pickable]
+url = "https://pickable.yunusardaguney.com/mcp"
+http_headers = { "Authorization" = "Bearer ${PICKABLE_AGENT_KEY}" }
