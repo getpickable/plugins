@@ -48,3 +48,11 @@ Each file under `clients/` configures two MCP servers:
 Replace `${PICKABLE_AGENT_KEY}` with your `pk_...` workspace agent key (or use your client's env-var substitution syntax, such as `{env:PICKABLE_AGENT_KEY}` in OpenCode or `bearer_token_env_var = "PICKABLE_AGENT_KEY"` in Codex).
 
 Repository: [getpickable/plugins](https://github.com/getpickable/plugins).
+
+## Publishing to the MCP Registry
+
+`.github/workflows/publish-mcp-registry.yml` publishes `registry/server.json` with GitHub OIDC, so no token is
+stored or pasted. To release a new version, bump `version` and `packages[].version` in `registry/server.json` in a
+pull request (the workflow validates it there) and merge it once that version is on PyPI: the push to `main`
+publishes it. A version already in the registry is skipped. The workflow can also be run by hand from the Actions
+tab ("publish" ticked).
