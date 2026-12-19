@@ -3,5 +3,6 @@ command = "uvx"
 args = ["pickable", "mcp"]
 
 [mcp_servers.pickable]
-url = "https://pickable.yunusardaguney.com/mcp"
-http_headers = { "Authorization" = "Bearer ${PICKABLE_AGENT_KEY}" }
+url = "https://pickable.dev/mcp"
+# Optional: read your workspace's tracked sites and fix packs with a pk_... key.
+# bearer_token_env_var = "PICKABLE_AGENT_KEY"
