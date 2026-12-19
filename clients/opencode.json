@@ -8,7 +8,7 @@
     },
     "pickable": {
       "type": "remote",
-      "url": "https://pickable.yunusardaguney.com/mcp",
+      "url": "https://pickable.dev/mcp",
       "headers": {
         "Authorization": "Bearer ${PICKABLE_AGENT_KEY}"
       },

@@ -5,7 +5,7 @@
       "args": ["pickable", "mcp"]
     },
     "pickable": {
-      "serverUrl": "https://pickable.yunusardaguney.com/mcp",
+      "serverUrl": "https://pickable.dev/mcp",
       "headers": {
         "Authorization": "Bearer ${PICKABLE_AGENT_KEY}"
       }
