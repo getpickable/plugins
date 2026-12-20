@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pickable": {
+      "type": "streamableHttp",
+      "url": "https://pickable.dev/mcp"
+    }
+  }
+}

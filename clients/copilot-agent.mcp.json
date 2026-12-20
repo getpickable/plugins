@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pickable": {
+      "type": "http",
+      "url": "https://pickable.dev/mcp",
+      "tools": ["run_checks", "list_checks", "list_skills", "get_skill", "describe_pickable"]
+    }
+  }
+}

@@ -54,6 +54,13 @@ Each file under `clients/` configures two MCP servers:
 | [clients/windsurf.mcp_config.json](clients/windsurf.mcp_config.json) | Windsurf | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` map (`command` + `serverUrl`) |
 | [clients/antigravity.mcp_config.json](clients/antigravity.mcp_config.json) | Antigravity | `~/.gemini/antigravity/mcp_config.json` | `mcpServers` map (`command` + `serverUrl`) |
 | [clients/codex.config.toml](clients/codex.config.toml) | Codex | `~/.codex/config.toml` | `[mcp_servers.pickable-local]` and `[mcp_servers.pickable]` |
+| [clients/zed.settings.json](clients/zed.settings.json) | Zed | `~/.config/zed/settings.json` | hosted only, `context_servers` |
+| [clients/cline_mcp_settings.json](clients/cline_mcp_settings.json) | Cline | `cline_mcp_settings.json` | hosted only, `type: streamableHttp` |
+| [clients/roo-code.mcp.json](clients/roo-code.mcp.json) | Roo Code | `.roo/mcp.json` | hosted only, `type: streamable-http` |
+| [clients/continue.pickable.yaml](clients/continue.pickable.yaml) | Continue | `.continue/mcpServers/pickable.yaml` | hosted only |
+| [clients/kiro.mcp.json](clients/kiro.mcp.json) | Kiro | `.kiro/settings/mcp.json` | hosted only |
+| [clients/junie.mcp.json](clients/junie.mcp.json) | JetBrains Junie | `.junie/mcp/mcp.json` | hosted only, no `type` |
+| [clients/copilot-agent.mcp.json](clients/copilot-agent.mcp.json) | GitHub Copilot cloud agent | repository Settings > Copilot > MCP servers | hosted only, read-only tool allowlist |
 
 The hosted server works without a key (`run_checks`, `list_checks`, skills). To read your workspace, replace `${PICKABLE_AGENT_KEY}` with your `pk_...` workspace agent key, or use your client's env-var substitution syntax, such as `{env:PICKABLE_AGENT_KEY}` in OpenCode. In Codex, uncomment `bearer_token_env_var = "PICKABLE_AGENT_KEY"`; Codex sends `http_headers` values literally.
 
