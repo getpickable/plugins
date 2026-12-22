@@ -9,7 +9,9 @@ Pickable runs deterministic, read-only checks that show whether AI agents can di
 
 ## Tools
 
-The plugin starts two MCP servers:
+The marketplace plugin configures the following MCP servers. Standalone setup with
+`pickable install-skill` uses `pickable-local` for `uvx pickable mcp` and `pickable` for
+`https://pickable.dev/mcp`.
 
 - `pickable` (local, runs on this machine): `run_checks`, `run_mcp_checks`, `get_finding`, `diff_runs`, `list_rules`. It can reach a dev server on `localhost`. No account or key.
 - `pickable-cloud` (hosted): checks public URLs without a key (`run_checks`, `list_checks`). With a workspace agent key (`pk_...`) it also reads the user's workspace: `get_tracked_action_pack` (argument `domain`) returns the newest scan of a tracked site and, for premium workspaces, its fix pack. For `localhost`, use the local server.

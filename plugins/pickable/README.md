@@ -7,14 +7,19 @@ the evidence, and check again. For Claude Code and Cursor.
 /plugin install pickable --marketplace getpickable/plugins
 ```
 
+For standalone setup in Claude Code, Cursor, Codex, OpenCode or Antigravity, run
+`pickable install-skill` with a Pickable CLI that includes the installer. It installs the
+`agent-ready-website` skill and registers `pickable-local` (`uvx pickable mcp`) and `pickable`
+(`https://pickable.dev/mcp`). Use `--no-hosted` to skip configuring the hosted entry.
+
 ## What it adds
 
-- **`pickable` MCP server (local).** Started with `uvx pickable mcp` on your machine. Tools: `run_checks`,
+- **`pickable` MCP server (local).** The plugin runs `uvx pickable mcp` with the release pinned in its MCP config. Tools: `run_checks`,
   `run_mcp_checks`, `get_finding`, `diff_runs`, `list_rules`. It can check a dev server on `localhost`. No account
   or key. Requires [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer.
-- **`pickable-cloud` MCP server (hosted, optional).** `https://pickable.dev/mcp`. With a workspace
+- **`pickable-cloud` MCP server (hosted, optional).** `https://pickable.dev/mcp` checks public URLs without a key. With a workspace
   agent key (`pk_...`, created in your Pickable workspace under Settings, Workspace agent keys), it reads your
-  tracked sites and their newest scan. Without a key it has nothing of yours to read.
+  tracked sites and their newest scan.
 - **`agent-ready-site` skill.** The loop: baseline run, triage by severity, fix from each finding's evidence,
   run again and diff against the baseline.
 
