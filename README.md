@@ -15,6 +15,21 @@ This folder is the root of the public plugin repository. It holds:
 
 ## Install
 
+With a Pickable CLI that includes the installer, run this from your project directory:
+
+```sh
+pickable install-skill --dry-run --json
+pickable install-skill
+```
+
+The installer detects Claude Code, Cursor, Codex, OpenCode and Antigravity. Use `--client codex`
+or another supported client name to select one explicitly, and `--scope user` for home-directory
+configuration. It installs the `agent-ready-website` skill, `pickable-local` (`uvx pickable mcp`),
+and the keyless hosted `pickable` entry (`https://pickable.dev/mcp`). Pass `--no-hosted` to skip
+configuring the hosted entry.
+
+### Marketplace and manual setup
+
 Claude Code:
 
 ```
@@ -22,10 +37,10 @@ Claude Code:
 /plugin install pickable@pickable
 ```
 
-Cursor: add the repository as a plugin marketplace, copy `plugins/pickable/mcp.json` into `.cursor/mcp.json`, or use the one-click link (hosted server, no key):
+Cursor: add the repository as a plugin marketplace, merge `plugins/pickable/mcp.json` into `.cursor/mcp.json`, or use the one-click link (hosted server, no key):
 [Add to Cursor](https://cursor.com/en/install-mcp?name=pickable&config=eyJ1cmwiOiJodHRwczovL3BpY2thYmxlLmRldi9tY3AifQ%3D%3D).
 
-VS Code: [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=pickable&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpickable.dev%2Fmcp%22%7D) (hosted server, no key), or copy `clients/vscode.mcp.json` into `.vscode/mcp.json`.
+VS Code: [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=pickable&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpickable.dev%2Fmcp%22%7D) (hosted server, no key), or merge `clients/vscode.mcp.json` into `.vscode/mcp.json`.
 
 Codex, Gemini CLI:
 
@@ -42,10 +57,10 @@ uvx pickable mcp
 
 ## Client configuration templates
 
-Each file under `clients/` configures two MCP servers:
+Five templates configure both MCP servers. The seven rows marked “hosted only” configure `pickable` alone.
 
 - **`pickable-local`:** runs `uvx pickable mcp` locally over stdio (checks `localhost` and public URLs; no account or key required).
-- **`pickable`:** connects to the hosted Streamable HTTP endpoint at `https://pickable.dev/mcp`. `PICKABLE_AGENT_KEY` is optional and only needed to read your workspace's tracked sites and fix packs; omit `pickable` (or the `Authorization` header) if you only want local checks.
+- **`pickable`:** connects to the hosted Streamable HTTP endpoint at `https://pickable.dev/mcp`. Omit `pickable` for local-only checks. Remove the `Authorization` header, where present, for keyless hosted checks.
 
 | Template | Client | Target path | Schema notes |
 |---|---|---|---|

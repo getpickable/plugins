@@ -1,7 +1,7 @@
 {
   "name": "pickable",
   "displayName": "Pickable",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Check whether AI agents can discover, read and use your website or MCP server, then fix it from the evidence and check again.",
   "author": {
     "name": "Pickable",
