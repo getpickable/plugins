@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.getpickable/pickable",
   "title": "Pickable",
-  "description": "Check whether AI agents can discover, read and use a website or MCP server.",
-  "version": "0.1.4",
+  "description": "Agent-led growth platform for small teams: check where AI agents get stuck on your website.",
+  "version": "0.1.5",
   "websiteUrl": "https://pickable.dev/docs/agent-scan",
   "icons": [
     {
@@ -19,7 +19,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "pickable",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
