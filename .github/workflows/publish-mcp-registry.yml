@@ -1,0 +1,137 @@
+name: Publish to MCP Registry
+
+# Publishes registry/server.json (io.github.getpickable/pickable) to the official MCP Registry with GitHub OIDC.
+# No stored secret: the registry trusts the workflow's OIDC token and grants the io.github.getpickable/*
+# namespace because this repository is owned by the getpickable organization. This replaces the interactive
+# `mcp-publisher login github`, which cannot publish to an organization namespace, and the read:org PAT workaround.
+#
+# - Pull request touching registry/server.json: validate and test the OIDC login; never publishes.
+# - Push to main touching registry/server.json: publish, after the PyPI version exists, unless that
+#   server version is already in the registry. Merging the version bump is the approval.
+# - Manual run: validate, or publish when "publish" is ticked.
+#
+# Docs: https://modelcontextprotocol.io/registry/github-actions
+
+on:
+  pull_request:
+    paths: ["registry/server.json", ".github/workflows/publish-mcp-registry.yml"]
+  push:
+    branches: [main]
+    paths: ["registry/server.json"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish (unticked: validate only)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.36 # bump deliberately; the binary's Sigstore bundle is verified below
+  REGISTRY: https://registry.modelcontextprotocol.io
+  SERVER_JSON: registry/server.json
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # OIDC login to the MCP Registry; used only when publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+          ./mcp-publisher --version || true
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate "$SERVER_JSON"
+
+      - name: Decide whether to publish
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          MANUAL_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          name="$(jq -r .name "$SERVER_JSON")"
+          version="$(jq -r .version "$SERVER_JSON")"
+          echo "server: $name $version"
+          publish=false
+          if [ "$EVENT" = push ] && [ "$REF" = refs/heads/main ]; then publish=true; fi
+          if [ "$MANUAL_PUBLISH" = true ]; then publish=true; fi
+          if [ "$publish" = true ]; then
+            enc="$(jq -rn --arg n "$name" '$n|@uri')"
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' "$REGISTRY/v0.1/servers/$enc/versions/$version")"
+            echo "registry has $name $version: HTTP $code"
+            if [ "$code" = 200 ]; then
+              echo "::notice::$name $version is already in the MCP Registry; nothing to publish."
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the PyPI versions in server.json
+        if: steps.decide.outputs.publish == 'true'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          jq -r '.packages[] | select(.registryType == "pypi") | "\(.identifier) \(.version)"' "$SERVER_JSON" |
+          while read -r pkg ver; do
+            url="https://pypi.org/pypi/$pkg/$ver/json"
+            until [ "$(curl --silent --output /dev/null --write-out '%{http_code}' "$url")" = 200 ]; do
+              echo "waiting for $pkg $ver on PyPI"; sleep 15
+            done
+            echo "$pkg $ver is on PyPI"
+          done
+
+      # Login also runs on validate-only runs (not on fork PRs, which get no OIDC token): it only fetches a
+      # short-lived registry token, and proves the OIDC setup works before a release needs it.
+      - name: Log in to the MCP Registry (GitHub OIDC)
+        if: steps.decide.outputs.publish == 'true' || github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'workflow_dispatch'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        if: steps.decide.outputs.publish == 'true'
+        run: ./mcp-publisher publish "$SERVER_JSON"
+
+      - name: Summary
+        if: always()
+        env:
+          PUBLISH: ${{ steps.decide.outputs.publish }}
+          VERSION: ${{ steps.decide.outputs.version }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          {
+            echo "### MCP Registry"
+            echo
+            echo "- server.json version: ${VERSION:-unknown}"
+            echo "- publish attempted: ${PUBLISH:-false}"
+            echo "- job status: $OUTCOME"
+          } >> "$GITHUB_STEP_SUMMARY"

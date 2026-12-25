@@ -67,7 +67,7 @@ Five templates configure both MCP servers. The seven rows marked â€œhosted onlyâ
 | [clients/opencode.json](clients/opencode.json) | OpenCode | `opencode.json` or `~/.config/opencode/opencode.json` | `mcp` map (`local` + `remote`) |
 | [clients/vscode.mcp.json](clients/vscode.mcp.json) | VS Code | `.vscode/mcp.json` | `servers` map (`stdio` + `http`) |
 | [clients/windsurf.mcp_config.json](clients/windsurf.mcp_config.json) | Windsurf | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` map (`command` + `serverUrl`) |
-| [clients/antigravity.mcp_config.json](clients/antigravity.mcp_config.json) | Antigravity | `~/.gemini/antigravity/mcp_config.json` | `mcpServers` map (`command` + `serverUrl`) |
+| [clients/antigravity.mcp_config.json](clients/antigravity.mcp_config.json) | Antigravity | `~/.gemini/config/mcp_config.json` | `mcpServers` map (`command` + `serverUrl`) |
 | [clients/codex.config.toml](clients/codex.config.toml) | Codex | `~/.codex/config.toml` | `[mcp_servers.pickable-local]` and `[mcp_servers.pickable]` |
 | [clients/zed.settings.json](clients/zed.settings.json) | Zed | `~/.config/zed/settings.json` | hosted only, `context_servers` |
 | [clients/cline_mcp_settings.json](clients/cline_mcp_settings.json) | Cline | `cline_mcp_settings.json` | hosted only, `type: streamableHttp` |
