@@ -1,0 +1,51 @@
+name: Publish to PyPI
+
+# Uploads the files in pypi/ to https://pypi.org/project/pickable/ with PyPI Trusted Publishing: no stored token.
+# pypi/ holds the wheel and the sdist of one release and their SHA256SUMS. Merging a change to SHA256SUMS on main
+# is the approval. Docs: https://docs.pypi.org/trusted-publishers/
+
+on:
+  pull_request:
+    paths: ["pypi/**", ".github/workflows/publish-pypi.yml"]
+  push:
+    branches: [main]
+    paths: ["pypi/SHA256SUMS"]
+  workflow_dispatch: # try again after a failed upload
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The files are exactly the listed ones
+        run: |
+          set -euo pipefail
+          cd pypi
+          sha256sum --check --strict SHA256SUMS
+          diff <(ls | grep -v '^SHA256SUMS$' | sort) <(awk '{print $2}' SHA256SUMS | sort)
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # PyPI trusts this workflow's short-lived identity
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: mkdir dist && cp pypi/*.whl pypi/*.tar.gz dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
